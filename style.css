@@ -1,305 +1,191 @@
-/* ---------------------------------------------------- */
-/* ElevateLabs Core CSS Styles                          */
-/* Handcrafted with pure CSS3 - no external libraries   */
-/* ---------------------------------------------------- */
-
-/* base resets */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* Global Custom Variables & Resets */
+:root {
+  --bg-color: #f4f4f7;
+  --card-bg: #1e1e2e;
+  --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.12), 0 5px 15px rgba(0, 0, 0, 0.06);
+  --text-dark: #1e293b;
+  --text-muted: #94a3b8;
+  --accent-green: #10b981;
+  --accent-green-hover: #0d9488;
+  --danger-color: #f43f5e;
+  --danger-hover: #e11d48;
+  --transition-speed: 0.25s;
 }
 
-html {
-  scroll-behavior: smooth;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
-  background-color: #0f172a;
-  color: #f8fafc;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-/* header & navigation */
-.header {
+  background-color: var(--bg-color);
+  min-height: 100vh;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 40px;
-  background-color: #0f172a;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid #1e293b;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 700;
-  color: #f8fafc;
-  text-decoration: none;
-  letter-spacing: -0.5px;
-  transition: color 0.3s ease;
-}
-
-.logo:hover {
-  color: #3b82f6; /* accent blue */
-}
-
-/* hamburger checkbox hack */
-.menu-toggle {
-  display: none;
-}
-
-.menu-btn {
-  display: none;
-  cursor: pointer;
-  padding: 8px;
-}
-
-.hamburger, 
-.hamburger::before, 
-.hamburger::after {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background-color: #f8fafc;
-  border-radius: 4px;
-  position: relative;
-  transition: all 0.3s ease;
-}
-
-.hamburger::before, 
-.hamburger::after {
-  content: '';
-  position: absolute;
-  left: 0;
-}
-
-.hamburger::before {
-  top: -8px;
-}
-
-.hamburger::after {
-  top: 8px;
-}
-
-/* nav navigation menu */
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.nav-item {
-  color: #94a3b8;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 15px;
-  transition: color 0.3s ease;
-}
-
-.nav-item:hover {
-  color: #3b82f6; /* accent color */
-}
-
-/* hero section */
-.hero {
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 80px 24px;
-  border-bottom: 1px solid #1e293b;
+  align-items: center;
+  padding: 20px;
 }
 
-.hero-content {
-  max-width: 800px;
-  text-align: center;
+/* Centered Card Container */
+.app-container {
+  width: 100%;
+  max-width: 520px;
 }
 
-.hero-title {
-  font-size: 52px;
-  font-weight: 800;
-  line-height: 1.15;
-  color: #f8fafc;
-  letter-spacing: -1.5px;
-  margin-bottom: 22px;
+.todo-card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  padding: 32px;
+  color: #ffffff;
 }
 
-.hero-subtitle {
-  font-size: 19px;
-  color: #94a3b8;
-  max-width: 680px;
-  margin: 0 auto 36px auto;
-  line-height: 1.7;
-}
-
-.cta-btn {
-  display: inline-block;
-  background-color: #3b82f6;
-  color: #f8fafc;
-  text-decoration: none;
-  padding: 14px 28px;
-  font-size: 16px;
-  font-weight: 600;
-  border-radius: 6px;
-  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2), 0 2px 4px -1px rgba(59, 130, 246, 0.1);
-  transition: all 0.3s ease;
-}
-
-.cta-btn:hover {
-  background-color: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3), 0 4px 6px -2px rgba(59, 130, 246, 0.15);
-}
-
-.cta-btn:active {
-  transform: translateY(0);
-}
-
-/* why section */
-.about {
-  padding: 90px 24px;
-  background-color: #0f172a;
-  border-bottom: 1px solid #1e293b;
-}
-
-.section-container {
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.section-title {
-  font-size: 32px;
+.todo-title {
+  font-size: 28px;
   font-weight: 700;
-  color: #f8fafc;
-  margin-bottom: 18px;
+  margin-bottom: 24px;
+  text-align: center;
   letter-spacing: -0.5px;
 }
 
-.section-desc {
-  font-size: 17px;
-  color: #94a3b8;
-  line-height: 1.8;
+/* Input and Button Form Area */
+.input-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 
-/* footer styles */
-.footer {
+#task-input {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #3f3f46;
+  background-color: #27273a;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+#task-input::placeholder {
+  color: #71717a;
+}
+
+#task-input:focus {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.btn-add {
+  padding: 0 24px;
+  background-color: var(--accent-green);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-speed), transform 0.1s ease;
+}
+
+.btn-add:hover {
+  background-color: var(--accent-green-hover);
+}
+
+.btn-add:active {
+  transform: scale(0.97);
+}
+
+/* Task List */
+.task-list {
+  list-style-type: none;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Scrollbar styling for a cleaner look */
+.task-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 3px;
+}
+
+/* Individual Task Item as a Flex Row */
+.task-item {
+  display: flex;
   align-items: center;
-  padding: 32px 40px;
-  background-color: #0f172a;
-  border-top: 1px solid #1e293b;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 8px;
+  color: var(--text-dark);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+  animation: slideIn 0.3s ease forwards;
 }
 
-.footer-copyright {
-  font-size: 14px;
-  color: #64748b;
+.task-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
 }
 
-.footer-socials {
-  display: flex;
-  gap: 22px;
+/* Task Text Span Container */
+.task-text {
+  flex: 1;
+  font-size: 15px;
+  cursor: pointer;
+  padding-right: 12px;
+  word-break: break-word;
+  user-select: none;
+  transition: color var(--transition-speed) ease, text-decoration var(--transition-speed) ease;
 }
 
-.footer-socials a {
-  color: #94a3b8;
-  text-decoration: none;
-  font-size: 14px;
-  transition: color 0.3s ease;
+/* Completed Task Styles */
+.completed {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  opacity: 0.55;
 }
 
-.footer-socials a:hover {
-  color: #3b82f6;
+/* Delete Button on the Right */
+.btn-delete {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition-speed) ease, background-color var(--transition-speed) ease;
 }
 
-/* ---------------------------------------------------- */
-/* responsive mobile breakpoint (<= 768px)               */
-/* ---------------------------------------------------- */
-@media screen and (max-width: 768px) {
-  
-  /* navigation hamburger hack */
-  .menu-btn {
-    display: block;
-    z-index: 101;
-  }
+.btn-delete:hover {
+  color: var(--danger-color);
+  background-color: #fff1f2;
+}
 
-  .nav-links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    background-color: #0f172a;
-    border-bottom: 1px solid #1e293b;
-    padding: 0 40px;
-    gap: 0;
-    max-height: 0;
+/* Entrance Animation */
+@keyframes slideIn {
+  from {
     opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+    transform: translateY(8px);
   }
-
-  .nav-item {
-    width: 100%;
-    padding: 16px 0;
-    border-bottom: 1px solid #1e293b;
-  }
-
-  .nav-item:last-child {
-    border-bottom: none;
-    padding-bottom: 24px;
-  }
-
-  /* trigger navigation expand on checked input */
-  .menu-toggle:checked ~ .nav-links {
-    max-height: 350px;
+  to {
     opacity: 1;
-    padding: 10px 40px;
-  }
-
-  /* cross/close animation for hamburger */
-  .menu-toggle:checked ~ .menu-btn .hamburger {
-    background-color: transparent;
-  }
-
-  .menu-toggle:checked ~ .menu-btn .hamburger::before {
-    transform: rotate(45deg);
-    top: 0;
-  }
-
-  .menu-toggle:checked ~ .menu-btn .hamburger::after {
-    transform: rotate(-45deg);
-    top: 0;
-  }
-
-  /* hero mobile stack */
-  .hero {
-    padding: 60px 20px;
-    min-height: auto;
-  }
-
-  .hero-title {
-    font-size: 38px;
-    letter-spacing: -1px;
-  }
-
-  .hero-subtitle {
-    font-size: 17px;
-    margin-bottom: 28px;
-  }
-
-  /* footer mobile stack */
-  .footer {
-    flex-direction: column;
-    gap: 16px;
-    text-align: center;
-    padding: 24px;
+    transform: translateY(0);
   }
 }

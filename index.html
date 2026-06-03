@@ -3,63 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ElevateLabs - A clean, minimal, and premium product landing page built with modern, hand-crafted code.">
-  <title>ElevateLabs | Clean &amp; Modern Product Landing Page</title>
+  <meta name="description" content="A clean, modern, and simple To-Do List manager to keep track of your daily tasks. Built with HTML, CSS, and Vanilla JavaScript.">
+  <title>My Tasks - To-Do List</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- main header navigation -->
-  <header class="header">
-    <a href="#" class="logo">ElevateLabs</a>
-    
-    <!-- hamburger menu toggle (checkbox hack) -->
-    <input type="checkbox" id="menu-toggle" class="menu-toggle">
-    <label for="menu-toggle" class="menu-btn">
-      <span class="hamburger"></span>
-    </label>
+  <!-- Centered container for the To-Do application -->
+  <main class="app-container">
+    <div class="todo-card" id="todo-card">
+      <h1 class="todo-title" id="app-title">My Tasks</h1>
+      
+      <!-- Input group to add new tasks -->
+      <div class="input-group">
+        <input type="text" id="task-input" placeholder="What needs to be done?" aria-label="New task input" autocomplete="off">
+        <button id="add-btn" class="btn-add">Add</button>
+      </div>
 
-    <nav class="nav-links">
-      <a href="#home" class="nav-item">Home</a>
-      <a href="#about" class="nav-item">About</a>
-      <a href="#services" class="nav-item">Services</a>
-      <a href="#contact" class="nav-item">Contact</a>
-    </nav>
-  </header>
-
-  <!-- hero section -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <h1 class="hero-title">Beautifully designed web tools, built by hand.</h1>
-      <p class="hero-subtitle">
-        We specialize in creating lightweight, accessible, and high-performance digital products. 
-        No bulky frameworks or unnecessary dependencies—just clean code, fast loading speeds, 
-        and high-converting landing pages tailored for developers and indie creators.
-      </p>
-      <a href="#contact" class="cta-btn">Get Started Now</a>
+      <!-- Task list container -->
+      <ul id="task-list" class="task-list">
+        <!-- Task items will be appended here dynamically -->
+      </ul>
     </div>
-  </section>
+  </main>
 
-  <!-- simple about section to fill out the landing page -->
-  <section class="about" id="about">
-    <div class="section-container">
-      <h2 class="section-title">Why ElevateLabs?</h2>
-      <p class="section-desc">
-        We believe that the web has gotten too heavy. Standard sites load megabytes of JavaScript just 
-        to show text and simple interactions. We focus on speed, optimization, and hand-written precision.
-      </p>
-    </div>
-  </section>
-
-  <!-- footer -->
-  <footer class="footer">
-    <p class="footer-copyright">&copy; 2026 ElevateLabs. All rights reserved.</p>
-    <div class="footer-socials">
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a>
-    </div>
-  </footer>
-
+  <script src="script.js"></script>
 </body>
 </html>
