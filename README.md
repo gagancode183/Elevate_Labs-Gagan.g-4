@@ -1,28 +1,25 @@
-# ElevateLabs - Responsive Landing Page
+# Books REST API
 
-A simple responsive landing page built using HTML and CSS as part of the Web Development Internship Task 1.
+A simple REST API built using Node.js and Express to manage a list of books stored in-memory.
 
-# What I built
+## How to Run
 
-A clean landing page with:
-- Header with logo and navigation links
-- Hero section with heading, subtext, and a CTA button
-- Footer with social links
-- Mobile responsiveness using media queries
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-# Tech used
+2. Start the server:
+   ```bash
+   npm start
+   ```
 
-- HTML5
-- CSS3 (Flexbox for layout)
-- No frameworks or libraries
+The server will run on [http://localhost:3000](http://localhost:3000).
 
-# How to run
+## Endpoints
 
-Just open `index.html` in your browser. 
-
-# What I learned
-
-- Structuring a page with semantic HTML
-- Using Flexbox for header and layout alignment
-- Writing media queries for mobile screens
-- Keeping CSS organized and readable
+- `GET /books` - Return all books as JSON
+- `GET /books/:id` - Return a single book by ID
+- `POST /books` - Add a new book (requires `title` and `author` in request body)
+- `PUT /books/:id` - Update an existing book's details
+- `DELETE /books/:id` - Delete a book by ID
